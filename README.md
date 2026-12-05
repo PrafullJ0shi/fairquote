@@ -40,9 +40,18 @@ Live page: https://prafullj0shi.github.io/fairquote/
 | Signed actions | at most 24 a minute |
 
 Why quote around the mark: in recordings of the public book, a mark move predicts the next book
-move (correlation 0.52) far better than the reverse (0.15), and the book mid sat between −22 and
-+18 bps from the mark in 80% of snapshots. Details and the numbers behind them are in
+move (correlation 0.48) while the reverse is zero (0.00), and the book mid sat between −22 and
++17 bps from the mark in 80% of 143 snapshots.
+
+![The resting book re-quotes in steps while the mark keeps moving](docs/assets/book-vs-mark.png) Details and the numbers behind them are in
 [docs/BUG-TRACK.md](docs/BUG-TRACK.md) and [docs/STRATEGY.md](docs/STRATEGY.md).
+
+## Paper run so far
+
+First 25 minutes of paper trading on the live public book (5 December 2026, 14:17–14:42 UTC):
++4.20 mock USDC, 86 USDC maker and 1,475 USDC taker volume, 0 errors. Most of the gain came from
+stale-level takes. Paper fills ignore the 1–3 s admission delay of a real order, so live takes
+will find fewer stale levels; the paper number is an upper bound for that part.
 
 ## Install
 
