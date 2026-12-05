@@ -3,7 +3,6 @@
   <img alt="fairquote: a risk-limited market-making bot for the FairVenue testnet" src="docs/assets/banner-light.png">
 </picture>
 
-[![tests](https://github.com/PrafullJ0shi/fairquote/actions/workflows/tests.yml/badge.svg)](https://github.com/PrafullJ0shi/fairquote/actions/workflows/tests.yml)
 [![unit tests](https://img.shields.io/badge/unit_tests-22_passing-0F6B5C)](tests)
 [![network](https://img.shields.io/badge/FairVenue-TESTNET_only-0F6B5C)](https://fairvenue.xyz/hackathon/rules)
 [![python](https://img.shields.io/badge/python-3.11%2B-5B6066)](pyproject.toml)
