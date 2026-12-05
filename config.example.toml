@@ -1,0 +1,30 @@
+# Copy to a folder outside this repository, e.g. ~/.fairquote/fairquote.toml
+[fairvenue]
+# The JSON from "Create API key & download JSON" in the FairVenue Arena Hackathon tab.
+bot_key_path = "~/.fairquote/bot-key.json"
+# Copy of experimental/native-testnet/fairvenue_schema6/deployments/arbitrum-sepolia-ts2.json
+installation_path = "~/.fairquote/installation.json"
+continuity_dir = "~/.fairquote/continuity"
+state_dir = "~/.fairquote/state"
+api_url = "https://app.fairvenue.xyz/"
+
+[run]
+loop_seconds = 3.0
+heartbeat_seconds = 90
+
+[strategy]
+order_qty = "0.001"
+max_position = "0.004"
+half_spread_bps = "8"
+skew_bps = "6"
+vol_window = 12
+vol_pause_bps = "60"
+requote_ticks = 4
+take_edge_bps = "12"
+
+[risk]
+max_daily_loss = "25"
+lock_profit = "10"
+lock_hour = 20
+flatten_minute = 1432
+max_actions_per_min = 24
