@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fairquote — risk-limited market-making bot for the FairVenue testnet</title>
+  <!-- seo -->
+  <meta name="description" content="Python market-making bot for the FairVenue Bot Building Hackathon: quotes BTCUSDC around the mark on the native TESTNET with hard risk limits, a dead man&#x27;s switch and a 72-hour watchdog.">
+  <meta name="author" content="Prafull Joshi">
+  <link rel="canonical" href="https://prafullj0shi.github.io/fairquote/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="fairquote">
+  <meta property="og:title" content="fairquote — risk-limited market-making bot for the FairVenue testnet">
+  <meta property="og:description" content="Python market-making bot for the FairVenue Bot Building Hackathon: quotes BTCUSDC around the mark on the native TESTNET with hard risk limits, a dead man&#x27;s switch and a 72-hour watchdog.">
+  <meta property="og:url" content="https://prafullj0shi.github.io/fairquote/">
+  <meta property="og:image" content="https://prafullj0shi.github.io/fairquote/assets/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="fairquote — risk-limited market-making bot for the FairVenue testnet">
+  <meta name="twitter:description" content="Python market-making bot for the FairVenue Bot Building Hackathon: quotes BTCUSDC around the mark on the native TESTNET with hard risk limits, a dead man&#x27;s switch and a 72-hour watchdog.">
+  <meta name="twitter:image" content="https://prafullj0shi.github.io/fairquote/assets/social-preview.png">
+  <!-- /seo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper:#FAF9F6; --ink:#1B1D22; --muted:#5B606B; --rule:#DAD7CF; --accent:#0F6B5C; --code:#F1EFEA; }
+    @media (prefers-color-scheme: dark) { :root { --paper:#14161A; --ink:#ECEAE5; --muted:#A2A6AF; --rule:#2C2F36; --accent:#5FC2AE; --code:#1D2025; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 'IBM Plex Sans', system-ui, sans-serif; }
+    main { max-width: 920px; margin: 0 auto; padding: 56px 24px 72px; }
+    h1 { font-family:'Newsreader', serif; font-size: 56px; line-height:1; margin:0 0 8px; border-left: 8px solid var(--accent); padding-left: 16px; }
+    h2 { font-family:'Newsreader', serif; font-size: 24px; margin: 40px 0 8px; }
+    .lead { font-size: 20px; color: var(--ink); max-width: 760px; }
+    .links { color: var(--muted); }
+    a { color: var(--accent); }
+    pre { background: var(--code); border:1px solid var(--rule); border-radius:4px; padding:16px; overflow:auto; font: 14px/1.5 'IBM Plex Mono', monospace; }
+    figure { margin: 24px 0; } figure img { width:100%; border:1px solid var(--rule); border-radius:4px; }
+    figcaption { color: var(--muted); font-size: 14px; }
+    li { margin: 4px 0; }
+    footer { margin-top: 48px; border-top:1px solid var(--rule); padding-top:16px; color:var(--muted); font-size:14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>fairquote</h1>
+    <p class="lead">A Python bot for the FairVenue Bot Building Hackathon (10–12 December 2026, UTC). It quotes BTCUSDC around the mark on the FairVenue native TESTNET with hard risk limits, through the official SDK. Paper mode by default.</p>
+    <p class="links"><a href="https://github.com/PrafullJ0shi/fairquote">Source</a> · <a href="https://github.com/PrafullJ0shi/fairquote/blob/main/docs/RUNBOOK.md">Runbook</a> · <a href="https://github.com/PrafullJ0shi/fairquote/blob/main/docs/BUG-TRACK.md">Testnet analysis</a> · <a href="https://fairvenue.xyz/hackathon/rules">Hackathon rules</a></p>
+    <figure><img src="assets/book-vs-mark.png" alt="Recorded public snapshots: the resting book re-quotes in steps while the mark keeps moving, so the book trails the mark." loading="lazy"><figcaption>Recorded public snapshots: the resting book re-quotes in steps while the mark keeps moving, so the book trails the mark.</figcaption></figure>
+    <h2>What is measured</h2>
+    <ul>
+      <li>Quotes are centred on the mark and skewed against inventory (cap 0.004 BTC).</li>
+      <li>Takes a resting level only when it sits 12+ bps through the mark (taker fee 1.2 bps).</li>
+      <li>Daily loss stop 25 USDC, profit lock after 20:00 UTC, flat from 23:52 UTC.</li>
+      <li>Dead man's switch re-armed every 30 s; lost replies recovered before anything else.</li>
+      <li>PnL and hourly Sharpe computed exactly as the hackathon rules define them.</li>
+      <li>22 unit tests, including outage, lost reply and restart against a fake exchange.</li>
+    </ul>
+    <h2>Install on Windows</h2>
+    <pre>git clone https://github.com/PrafullJ0shi/fairquote
+cd fairquote
+python -m venv .venv &amp;&amp; . .venv/bin/activate
+pip install -e &quot;.[dev]&quot;
+fairquote check</pre>
+    <h2>Use it</h2>
+    <pre>fairquote paper --steps 40
+fairquote live -c fairquote.toml --i-understand-this-signs-orders
+fairquote report -c fairquote.toml
+setsid nohup ops/watchdog.sh live fairquote.toml &gt;/dev/null 2&gt;&amp;1 &amp;</pre>
+    <footer>MIT licence. Built with AI-assisted coding; every figure comes from a script in the repository. Source: <a href="https://github.com/PrafullJ0shi/fairquote">github.com/PrafullJ0shi/fairquote</a></footer>
+  </main>
+</body>
+</html>
